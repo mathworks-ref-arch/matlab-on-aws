@@ -3,7 +3,7 @@
   "Mappings": {
     "RegionMap": {
       "us-east-1": {
-        "AMI": "ami-0ec93c465bc047e63"
+        "AMI": "ami-0a970e283e9deffa1"
       },
       "us-east-2": {
         "AMI": "Enter the ID of a custom AMI in this region."
@@ -12,7 +12,7 @@
         "AMI": "Enter the ID of a custom AMI in this region."
       },
       "us-west-2": {
-        "AMI": "ami-0746cc1614690b976"
+        "AMI": "ami-0d228c3d5de749086"
       },
       "ca-central-1": {
         "AMI": "Enter the ID of a custom AMI in this region."
@@ -21,7 +21,7 @@
         "AMI": "Enter the ID of a custom AMI in this region."
       },
       "eu-west-1": {
-        "AMI": "ami-02a6b77ef4898fe04"
+        "AMI": "ami-0568d23f216cca4e0"
       },
       "eu-west-2": {
         "AMI": "Enter the ID of a custom AMI in this region."
@@ -45,7 +45,7 @@
         "AMI": "Enter the ID of a custom AMI in this region."
       },
       "ap-northeast-1": {
-        "AMI": "ami-0b263fc383198b085"
+        "AMI": "ami-0bf6f636d582ec435"
       },
       "ap-northeast-2": {
         "AMI": "Enter the ID of a custom AMI in this region."
