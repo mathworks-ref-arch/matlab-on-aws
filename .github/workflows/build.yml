@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       matlab_versions:
-        description: "Comma-separated list (e.g. R2025a,R2024b). Leave empty to build latest five MATLAB versions."
+        description: "Comma-separated list (e.g. R2026b,R2026a). Leave empty to build latest five MATLAB versions."
         required: false
         type: string
         default: ""
@@ -25,7 +25,7 @@ jobs:
     uses: mathworks-ref-arch/iac-building-blocks/.github/workflows/module-gh-get-versions.yml@main
     with:
       input_versions: ${{ inputs.matlab_versions }}
-      search_dir: './releases'
+      search_dir: ${{ vars.PACKER_DIR || './packer/v1' }}/release-config
 
   create-artifacts:
     needs: prepare-versions
@@ -52,7 +52,6 @@ jobs:
     uses: mathworks-ref-arch/iac-building-blocks/.github/workflows/orchestrator-gh-release.yml@main
     with:
       target_versions: ${{ needs.prepare-versions.outputs.matrix }}
-      s3_bucket_url: ${{ vars.S3_BUCKET_URL || 'https://matlab-on-aws.s3.amazonaws.com' }}
       dual_repo_url: ${{ vars.DUAL_REPO_URL || 'https://github.com/mathworks-ref-arch/matlab-on-aws-win' }}
       release_tag: ${{ vars.RELEASE_TAG }}
       release_name: ${{ vars.RELEASE_NAME || 'MATLAB on AWS' }}
