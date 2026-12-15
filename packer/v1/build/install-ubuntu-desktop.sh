@@ -229,4 +229,8 @@ sudo systemctl disable xrdp
 sudo snap install amazon-ssm-agent --classic
 sudo snap start amazon-ssm-agent
 
+# Refuse new SSH connections until the reboot, so the next connection reaches the restarted machine.
+sudo iptables -I INPUT -p tcp --dport 22 --syn -j REJECT --reject-with tcp-reset
 sudo reboot
+# Also cut the open SSH connection, so Packer can't run the next build step on the old boot.
+sudo iptables -I INPUT -p tcp --dport 22 -j REJECT --reject-with tcp-reset

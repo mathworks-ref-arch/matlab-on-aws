@@ -86,5 +86,10 @@ tar -xzf aws-cfn-bootstrap-py3-latest.tar.gz -C $AWS_CFN_INSTALL_DIR --strip-com
 )
 sudo rm -rf aws-cfn-bootstrap-*
 
-# Install Firefox to ensure a web browser is available
-sudo apt-get -qq install firefox
+# Install Firefox to ensure a web browser is available.
+# Firefox comes from the Snap Store, so retry if the store is unreachable.
+for attempt in 1 2 3; do
+  sudo apt-get -qq install firefox && break
+  [[ "${attempt}" -lt 3 ]] || exit 1
+  sleep 120
+done

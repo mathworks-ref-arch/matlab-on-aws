@@ -47,12 +47,12 @@ This section describes the complete Packer build process and the different optio
 
 
 ### **Build-Time Variables**
-The [Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/build-matlab-ami.pkr.hcl)
+The [Packer template](build-matlab-ami.pkr.hcl)
 supports these build-time variables.
 | Argument Name | Default Value | Description |
 |---|---|---|
 | [PRODUCTS](#customize-products-to-install)| MATLAB and all available toolboxes | Products to install, specified as a list of product names separated by spaces. For example, `MATLAB Simulink Deep_Learning_Toolbox Parallel_Computing_Toolbox`.<br/>If no products are specified, the Packer build will install MATLAB with all available toolboxes. For more information, see [MATLAB Package Manager](https://github.com/mathworks-ref-arch/matlab-dockerfile/blob/main/MPM.md).|
-| SPKGS | List of Deep Learning Support Packages, specified in [release-config](https://github.mathworks.com/development/matlab-aws-refarch/tree/dev/packer/v1/release-config) | A list of support packages to install, specified as a list of support package names separated by spaces. For example, `Deep_Learning_Toolbox_Model_for_GoogLeNet_Network Deep_Learning_Toolbox_Model_for_ResNet-101_Network` |
+| SPKGS | List of Deep Learning Support Packages, specified in [release-config](release-config) | A list of support packages to install, specified as a list of support package names separated by spaces. For example, `Deep_Learning_Toolbox_Model_for_GoogLeNet_Network Deep_Learning_Toolbox_Model_for_ResNet-101_Network` |
 | BASE_AMI | Default AMI ID refers to ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server. | The base AMI upon which the image is built, defaults to an official Canonical Ubuntu image. |
 | VPC_ID | *unset* | VPC to assign to the Packer build instance. If no VPC is specified, the default VPC will be used.|
 | SUBNET_ID | *unset* | Subnet to assign to the Packer build instance. If no subnet is specified, the subnet with the most free IPv4 addresses will be used.|
@@ -60,7 +60,7 @@ supports these build-time variables.
 | AMI_TAGS | {Name="Packer Build", Build="MATLAB", Type="matlab-on-aws"} | Tags to add to the machine image.|
 
 For a full list of the variables used in the build, see the description fields in the
-[Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/build-matlab-ami.pkr.hcl).
+[Packer template](build-matlab-ami.pkr.hcl).
 
 
 
@@ -74,7 +74,7 @@ packer build -var="PRODUCTS=MATLAB Deep_Learning_Toolbox" build-matlab-ami.pkr.h
 ```
 
 #### **Customize MATLAB Release to Install**
-To use an earlier MATLAB release, you must use one of the variable definition files in the [release-config](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/release-config) folder. Note that although the files are available for MATLAB R2020a and later, MathWorks recommends using MATLAB R2023a or later. This is because the Packer builds for earlier releases use Ubuntu 20.04, which is no longer receiving security updates. 
+To use an earlier MATLAB release, you must use one of the variable definition files in the [release-config](release-config) folder. Note that although the files are available for MATLAB R2020a and later, MathWorks recommends using MATLAB R2023a or later. This is because the Packer builds for earlier releases use Ubuntu 20.04, which is no longer receiving security updates. 
 
 For example, install MATLAB R2020a and all available toolboxes.
 ```bash
@@ -97,7 +97,7 @@ PRODUCTS  = "MATLAB Deep_Learning_Toolbox Parallel_Computing_Toolbox"
 ```
 
 To specify a MATLAB release using a variable definition file, modify the variable definition file
-in the [release-config](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/release-config)
+in the [release-config](release-config)
 folder corresponding to the desired release.
 
 Save the variable definition file and include it in the Packer build command.
@@ -113,7 +113,7 @@ installing MATLAB and toolboxes on the image using [MATLAB Package Manager](http
 and cleaning up build leftovers (including bash history, SSH keys).
 
 For the full list of scripts that the Packer build executes during the build, see the `BUILD_SCRIPTS` parameter in the
-[Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/build-matlab-ami.pkr.hcl).
+[Packer template](build-matlab-ami.pkr.hcl).
 The prebuilt images that MathWorks provides are built using these scripts as a base, and additionally have support packages installed.
 
 In addition to the build scripts above, the Packer build copies further scripts to the machine image,
@@ -123,7 +123,7 @@ initializing CloudWatch logging (if this is chosen),
 among other utility tasks.
 
 For the full list of startup and runtime scripts, see the `STARTUP_SCRIPTS` and the `RUNTIME_SCRIPTS` parameters in the
-[Packer template](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/build-matlab-ami.pkr.hcl).
+[Packer template](build-matlab-ami.pkr.hcl).
 
 
 ## Validate Packer Template
@@ -171,9 +171,9 @@ Compatibility can in some cases be restored by making corresponding modification
 
 ## Help Make MATLAB Even Better
 You can help improve MATLAB by providing user experience information on how you use MathWorks products. Your participation ensures that you are represented and helps us design better products.
-To opt out of this service, remove the [mw_context_tag.sh](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/build/config/matlab/mw_context_tag.sh)
+To opt out of this service, remove the [mw_context_tag.sh](build/config/matlab/mw_context_tag.sh)
 script under the `config` folder,
-and the line in [install-matlab.sh](https://github.com/mathworks-ref-arch/matlab-on-aws/tree/master/packer/v1/build/install-matlab.sh)
+and the line in [install-matlab.sh](build/install-matlab.sh)
 which moves `mw_context_tag.sh` on the image.
 
 To learn more, see the documentation: [Help Make MATLAB Even Better - Frequently Asked Questions](https://www.mathworks.com/support/faq/user_experience_information_faq.html).
@@ -183,6 +183,6 @@ If you require assistance or have a request for additional features or capabilit
 
 ----
 
-Copyright 2023-2025 The MathWorks, Inc.
+Copyright 2023-2026 The MathWorks, Inc.
 
 ----
